@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, Instagram, Twitter, Linkedin } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 // --- PREMIUM VISUAL ASSETS (UPDATED WITH YOUR UPLOADED IMAGES) ---
 const homeImages = [
@@ -13,14 +13,19 @@ const homeImages = [
   "/pexels-yasar-baskurt-706180077-26274856.jpg"     // Airport Runway View
 ];
 
+import Image from "next/image";
+
+// ... (homeImages constant remains the same)
+
 export default function Home() {
   const [mounted, setMounted] = useState(false);
   const [currentImg, setCurrentImg] = useState(0);
 
   useEffect(() => {
+    // Intentional post-hydration mount gate to avoid SSR/client mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
 
-    // UPDATED: Background slider changes every 10 seconds (10,000ms)
     const timer = setInterval(() => {
       setCurrentImg((prev) => (prev + 1) % homeImages.length);
     }, 10000);
@@ -28,7 +33,6 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  if (!mounted) return <div className="min-h-screen bg-neutral-950" />;
 
   return (
     <main className="min-h-screen bg-neutral-950 text-white selection:bg-yellow-500 selection:text-black flex flex-col">
@@ -37,17 +41,26 @@ export default function Home() {
       {/* HERO SECTION */}
       <section className="relative flex-1 w-full flex flex-col items-center justify-center overflow-hidden">
 
-        {/* 10-SECOND SLIDING BACKGROUND */}
-        <AnimatePresence mode="wait">
+        {/* 10-SECOND SLIDING BACKGROUND WITH NEXT.JS IMAGE OPTIMIZATION */}
+        <AnimatePresence>
           <motion.div
             key={currentImg}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 0.3, scale: 1.05 }}
-            exit={{ opacity: 0, scale: 1 }}
-            transition={{ duration: 2, ease: "easeInOut" }} // Smooth 2-second fade
-            className="absolute inset-0 z-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${homeImages[currentImg]})` }}
-          />
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.3 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute inset-0 z-0"
+          >
+            <Image
+              src={homeImages[currentImg]}
+              alt="Skyprime Luxury"
+              fill
+              priority
+              className="object-cover"
+              sizes="100vw"
+              quality={75}
+            />
+          </motion.div>
         </AnimatePresence>
 
         {/* Cinematic Overlays */}
@@ -58,27 +71,15 @@ export default function Home() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center"
+          className="z-10 text-center px-6 pt-10 md:pt-20 max-w-5xl mx-auto flex flex-col items-center"
         >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="px-4 py-1.5 mb-8 mt-20 border border-yellow-500/30 rounded-full bg-yellow-500/5 backdrop-blur-md"
-          >
-            <span className="text-yellow-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em]">
-              Skyprime Hospitality
-            </span>
-          </motion.div>
-
           {/* Main Title */}
-          <h2 className="text-5xl md:text-8xl lg:text-1xl mb-8 tracking-tighter leading-[0.9] bg-clip-text text-transparent bg-gradient-to-b from-white to-neutral-500">
+          <h2 className="text-5xl md:text-8xl lg:text-9xl mb-8 tracking-tighter leading-[0.9] bg-clip-text text-transparent bg-gradient-to-b from-white to-neutral-500">
             Comfort. Speed. <br /> Peace of Mind.
           </h2>
 
           <p className="text-neutral-400 max-w-xl mx-auto mb-12 text-base md:text-xl leading-relaxed font-light italic">
-            "Redefining global travel through personalized luxury and seamless airport transitions."
+            &quot;Redefining global travel through personalized luxury and seamless airport transitions.&quot;
           </p>
 
           {/* Action Button */}

@@ -1,0 +1,74 @@
+# ============================================================
+# Skyprime Hospitality — CI Pipeline
+# Runs on push/PR to main: Python lint + tests, Node build
+# ============================================================
+
+name: Skyprime CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "20"
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: skyprime
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: skyprime_db_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U skyprime"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      # ── Checkout ────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── Python backend ──────────────────────────────────────
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Python tests
+        env:
+          DATABASE_URL: postgresql://skyprime:testpassword@localhost:5432/skyprime_db_test
+        run: |
+          cd backend
+          pytest -v --tb=short
+
+      # ── Node.js frontend ────────────────────────────────────
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build

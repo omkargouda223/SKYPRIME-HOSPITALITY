@@ -26,7 +26,7 @@ export default function TermsPage() {
                         </h2>
                         <p className="mb-4">
                             All bookings for Meet & Greet, Limousine, or Lounge access must be made at least <strong>24 hours in advance</strong>.
-                            Bookings made within 24 hours are subject to availability and a "Last Minute" surcharge.
+                            Bookings made within 24 hours are subject to availability and a &quot;Last Minute&quot; surcharge.
                             Payment must be completed in full to confirm the reservation.
                         </p>
                     </section>
@@ -36,8 +36,8 @@ export default function TermsPage() {
                             <span className="text-yellow-500">02.</span> Meet & Greet Services
                         </h2>
                         <p>
-                            Our staff will attempt to contact you upon landing. It is the passenger's responsibility to provide accurate flight details.
-                            <strong>Fast-track support</strong> [cite: 9] is subject to airport security regulations and volume.
+                            Our staff will attempt to contact you upon landing. It is the passenger&apos;s responsibility to provide accurate flight details.
+                            <strong>Fast-track support</strong> is subject to airport security regulations and volume.
                             Porter assistance is included where explicitly stated; however, strict baggage security rules apply.
                         </p>
                     </section>
@@ -59,8 +59,8 @@ export default function TermsPage() {
                         </h2>
                         <p>
                             <strong>Airport Lounge Access</strong>  is valid for the duration specified in your booking (typically 3-4 hours).
-                            <strong>Transit Hotel</strong> [cite: 31] bookings are for specific hourly blocks. Overstaying will incur additional charges.
-                            Shower facilities [cite: 28] are subject to availability at the time of entry.
+                            <strong>Transit Hotel</strong> bookings are for specific hourly blocks. Overstaying will incur additional charges.
+                            Shower facilities are subject to availability at the time of entry.
                         </p>
                     </section>
 

@@ -1,0 +1,43 @@
+# ============================================================
+# Skyprime Hospitality — Next.js Frontend Service
+# Runs the production Next.js server on port 3000
+# ============================================================
+
+[Unit]
+Description=Skyprime Hospitality — Next.js Frontend
+Documentation=https://nextjs.org/docs/deployment
+After=network.target
+
+[Service]
+Type=simple
+User=skyprime
+Group=skyprime
+WorkingDirectory=/home/skyprime/airport-wow
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Start command
+ExecStart=/usr/bin/npm start
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skyprime-nextjs
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/skyprime/airport-wow
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

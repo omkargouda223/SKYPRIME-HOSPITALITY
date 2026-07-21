@@ -1,0 +1,43 @@
+# ============================================================
+# Skyprime Hospitality — FastAPI Backend Service
+# Runs Uvicorn with 2 workers on port 8000
+# ============================================================
+
+[Unit]
+Description=Skyprime Hospitality — FastAPI Backend
+Documentation=https://fastapi.tiangolo.com/deployment/
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=skyprime
+Group=skyprime
+WorkingDirectory=/home/skyprime/airport-wow/backend
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+Environment=DATABASE_URL=postgresql://skyprime:changeme@localhost:5432/skyprime_db
+
+# Start command (using project venv)
+ExecStart=/home/skyprime/airport-wow/backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skyprime-fastapi
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/skyprime/airport-wow/backend
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
