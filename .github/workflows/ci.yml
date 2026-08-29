@@ -62,7 +62,9 @@ jobs:
           SECRET_KEY: ci-test-only-not-a-real-secret
         run: |
           cd backend
-          pytest -v --tb=short
+          # tests/ only. e2e_test.py lives outside it and queries a live seeded
+          # database at collection time, which a PR gate does not have.
+          pytest tests/ -v --tb=short
 
       # ── Node.js frontend ────────────────────────────────────
       - name: Set up Node.js ${{ env.NODE_VERSION }}
