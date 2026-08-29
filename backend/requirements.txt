@@ -14,6 +14,7 @@ python-dateutil
 openpyxl
 pandas
 razorpay
+reportlab
 email-validator
 pytest
 httpx

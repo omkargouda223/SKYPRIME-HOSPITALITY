@@ -1,6 +1,11 @@
 """Tests for booking endpoints."""
 
 import uuid
+from datetime import date, timedelta
+
+# Relative, not hardcoded. Literal dates here silently rot into 422s the
+# day they fall behind BookingCreate.validate_future_date.
+FUTURE_DATE = (date.today() + timedelta(days=30)).isoformat()
 from app.models.service import Service
 from app.models.airport import Airport as AirportModel
 
@@ -56,7 +61,7 @@ class TestCreateBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "BOM",  # Indian airport - no USD conversion
-                "travel_date": "2026-08-15",
+                "travel_date": FUTURE_DATE,
                 "passengers": 2,
                 "notes": "Need wheelchair assistance",
             },
@@ -78,7 +83,7 @@ class TestCreateBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "DXB",
-                "travel_date": "2026-08-15",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
         )
@@ -91,7 +96,7 @@ class TestCreateBooking:
             json={
                 "service_id": fake_id,
                 "airport_code": "DXB",
-                "travel_date": "2026-08-15",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
             headers={"Authorization": f"Bearer {user_token}"},
@@ -106,7 +111,7 @@ class TestCreateBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "INVALID",
-                "travel_date": "2026-08-15",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
             headers={"Authorization": f"Bearer {user_token}"},
@@ -143,7 +148,7 @@ class TestCancelBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "BOM",
-                "travel_date": "2026-09-01",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
             headers={"Authorization": f"Bearer {user_token}"},
@@ -167,7 +172,7 @@ class TestCancelBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "BOM",
-                "travel_date": "2026-09-01",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
             headers={"Authorization": f"Bearer {user_token}"},
@@ -206,7 +211,7 @@ class TestCancelBooking:
             json={
                 "service_id": service.id,
                 "airport_code": "DXB",
-                "travel_date": "2026-09-01",
+                "travel_date": FUTURE_DATE,
                 "passengers": 1,
             },
             headers={"Authorization": f"Bearer {user_token}"},
