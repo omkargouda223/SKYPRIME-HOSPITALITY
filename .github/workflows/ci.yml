@@ -56,6 +56,10 @@ jobs:
       - name: Run Python tests
         env:
           DATABASE_URL: postgresql://skyprime:testpassword@localhost:5432/skyprime_db_test
+          # Settings.SECRET_KEY has no default, so conftest.py fails to import
+          # without it. CI-only throwaway value; the real key lives in the
+          # server's environment and must never appear here.
+          SECRET_KEY: ci-test-only-not-a-real-secret
         run: |
           cd backend
           pytest -v --tb=short
